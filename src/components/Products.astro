@@ -1,0 +1,178 @@
+---
+const productCategories = [
+  {
+    name: "Safus",
+    description: "Cojines de meditación tradicionales para una postura cómoda y estable durante tu práctica.",
+    images: [
+      { src: "/images/Safu1.jpg", alt: "Safu de meditación artesanal" },
+      { src: "/images/Safu3.jpeg", alt: "Safu cómodo para yoga" },
+      { src: "/images/Safu4.jpeg", alt: "Safu de diseño único" }
+    ],
+    features: ["Relleno de cáscara de trigo sarraceno", "Funda lavable", "Altura regulable", "Diseños únicos"]
+  },
+  {
+    name: "Bolsters",
+    description: "Cojines cilíndricos y mini bolsters perfectos para yoga restaurativo y apoyo en posturas.",
+    images: [
+      { src: "/images/Bolster1.jpg", alt: "Bolster para yoga restaurativo" },
+      { src: "/images/Bolster2.jpg", alt: "Mini bolster cómodo" },
+      { src: "/images/Bolster3.jpg", alt: "Bolster de alta calidad" }
+    ],
+    features: ["Material firme y duradero", "Diferentes tamaños", "Ideal para yoga restaurativo", "Fácil limpieza"]
+  },
+  {
+    name: "Almohadillas Térmicas",
+    description: "Almohadillas terapéuticas y oculares para relajación profunda y alivio de tensiones.",
+    images: [
+      { src: "/images/Almohadillas4.jpg", alt: "Almohadillas térmicas terapéuticas" },
+      { src: "/images/AlmohadillasOcular2.jpg", alt: "Almohadillas oculares relajantes" }
+    ],
+    features: ["Uso en frío y calor", "Semillas naturales", "Alivio de tensiones", "Tamaño perfecto para ojos"]
+  },
+  {
+    name: "Porta Mats",
+    description: "Bolsas y porta mats elegantes y funcionales para transportar tu mat de yoga con estilo.",
+    images: [
+      { src: "/images/PortaMat1.jpg", alt: "Porta mat elegante y funcional" }
+    ],
+    features: ["Material resistente", "Diseño ergonómico", "Correa ajustable", "Compartimento adicional"]
+  },
+  {
+    name: "Mantas",
+    description: "Mantas suaves y cálidas perfectas para savasana y momentos de relajación profunda.",
+    images: [
+      { src: "/images/Mantas1.jpg", alt: "Mantas suaves para yoga" },
+      { src: "/images/Mantas2.jpg", alt: "Mantas de relajación" }
+    ],
+    features: ["Tejido natural", "Suavidad extrema", "Perfectas para savasana", "Varios colores disponibles"]
+  }
+];
+---
+
+<section id="productos" class="py-20 bg-secondary">
+  <div class="container mx-auto px-4">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-text mb-4">
+          Nuestros Productos
+        </h2>
+        <div class="w-20 h-1 bg-primary rounded-full mx-auto mb-6"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Productos artesanales diseñados especialmente para complementar tu práctica de yoga. 
+          Cada pieza es única y está hecha con amor y dedicación.
+        </p>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="space-y-16">
+        {productCategories.map((category, categoryIndex) => (
+          <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+            <div class={`grid lg:grid-cols-2 gap-8 ${categoryIndex % 2 === 1 ? 'lg:grid-flow-col-dense' : ''}`}>
+              <!-- Images -->
+              <div class={`relative ${categoryIndex % 2 === 1 ? 'lg:order-2' : ''}`}>
+                <div class="grid grid-cols-2 gap-2 p-6 h-full">
+                  {category.images.map((image, imageIndex) => (
+                    <div class={`relative overflow-hidden rounded-xl ${imageIndex === 0 && category.images.length > 2 ? 'col-span-2' : ''}`}>
+                      <img 
+                        src={image.src} 
+                        alt={image.alt}
+                        class="w-full h-48 object-cover hover:scale-110 transition-transform duration-500 cursor-pointer"
+                      />
+                      <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors duration-300"></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Content -->
+              <div class={`p-6 lg:p-8 flex flex-col justify-center ${categoryIndex % 2 === 1 ? 'lg:order-1' : ''}`}>
+                <div>
+                  <h3 class="font-display text-3xl font-bold text-text mb-4">
+                    {category.name}
+                  </h3>
+                  <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                    {category.description}
+                  </p>
+
+                  <!-- Features -->
+                  <div class="mb-8">
+                    <h4 class="font-semibold text-text mb-4">Características:</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {category.features.map((feature) => (
+                        <div class="flex items-center text-gray-600">
+                          <svg class="w-5 h-5 text-primary mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                          </svg>
+                          {feature}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <!-- CTA Buttons -->
+                  <div class="flex flex-col sm:flex-row gap-4">
+                    <a 
+                      href={`https://wa.me/5491563630345?text=Hola! Me interesa conocer más sobre los ${category.name}. ¿Podrías darme información sobre precios y disponibilidad?`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center bg-accent hover:bg-accent-hover text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+                    >
+                      <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.787"/>
+                      </svg>
+                      Consultar por WhatsApp
+                    </a>
+                    <a 
+                      href="mailto:ce_villarruel@hotmail.com?subject=Consulta sobre productos - La Florentina"
+                      class="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary hover:text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300"
+                    >
+                      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                      </svg>
+                      Enviar email
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Call to Action for Resellers -->
+      <div class="mt-16">
+        <div class="bg-white rounded-2xl p-8 md:p-12 text-center border-2 border-primary/20">
+          <div class="max-w-3xl mx-auto">
+            <h3 class="font-display text-3xl font-bold text-text mb-4">
+              ¿Tienes una tienda? ¡Revende nuestros productos!
+            </h3>
+            <p class="text-gray-600 mb-8 text-lg">
+              Ofrecemos precios especiales para tiendas que quieran incluir nuestros productos artesanales 
+              en su catálogo. Cada pieza es única y de la más alta calidad.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a 
+                href="https://wa.me/5491563630345?text=Hola! Tengo una tienda y me interesa revender sus productos. ¿Podrían darme información sobre precios mayoristas?"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+              >
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                Información Mayorista
+              </a>
+              <a 
+                href="mailto:ce_villarruel@hotmail.com?subject=Consulta Mayorista - La Florentina"
+                class="inline-flex items-center border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300"
+              >
+                Contacto por Email
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

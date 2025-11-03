@@ -1,0 +1,117 @@
+---
+const testimonials = [
+  {
+    name: "María González",
+    role: "Estudiante de Yoga",
+    content: "Cecilia es una profesora excepcional. Sus clases de yoga y las sesiones de Reiki me han ayudado enormemente a encontrar equilibrio en mi vida. Los productos que crea son de una calidad increíble, especialmente los safus que compré para mi práctica en casa.",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1494790108755-2616b612b789?w=150&h=150&fit=crop&crop=face"
+  },
+  {
+    name: "Ana Rodríguez",
+    role: "Propietaria de Tienda de Yoga",
+    content: "Los productos de La Florentina son los favoritos de mis clientes. La calidad artesanal y los diseños únicos los hacen especiales. Además, Cecilia siempre está dispuesta a colaborar y es muy profesional en todas las entregas.",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face"
+  },
+  {
+    name: "Carlos Mendez",
+    role: "Cliente de Terapias Sonoras",
+    content: "Las sesiones de terapia con cuencos han sido transformadoras para mí. Cecilia crea un ambiente de paz y sanación increíble. Después de cada sesión me siento renovado y en armonía. Recomiendo totalmente sus servicios.",
+    rating: 5,
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
+  }
+];
+---
+
+<section class="py-20 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="max-w-6xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-text mb-4">
+          Lo que dicen nuestros clientes
+        </h2>
+        <div class="w-20 h-1 bg-primary rounded-full mx-auto mb-6"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Conoce las experiencias de quienes ya han vivido la transformación 
+          con nuestros productos y servicios.
+        </p>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid md:grid-cols-3 gap-8">
+        {testimonials.map((testimonial) => (
+          <div class="bg-secondary rounded-2xl p-8 relative group hover:shadow-lg transition-all duration-300 transform hover:-translate-y-2">
+            <!-- Quote Icon -->
+            <div class="absolute -top-4 left-8 w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+            </div>
+
+            <!-- Content -->
+            <div class="pt-4">
+              <!-- Stars -->
+              <div class="flex mb-4">
+                {Array.from({ length: testimonial.rating }, (_, i) => (
+                  <svg key={i} class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                ))}
+              </div>
+
+              <!-- Testimonial Text -->
+              <blockquote class="text-gray-600 mb-6 leading-relaxed italic">
+                "{testimonial.content}"
+              </blockquote>
+
+              <!-- Author -->
+              <div class="flex items-center">
+                <img 
+                  src={testimonial.image} 
+                  alt={testimonial.name}
+                  class="w-12 h-12 rounded-full object-cover mr-4"
+                />
+                <div>
+                  <div class="font-semibold text-text">{testimonial.name}</div>
+                  <div class="text-sm text-gray-500">{testimonial.role}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decorative element -->
+            <div class="absolute -bottom-2 -right-2 w-16 h-16 bg-primary/10 rounded-full group-hover:bg-primary/20 transition-colors duration-300"></div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Call to Action -->
+      <div class="text-center mt-16">
+        <div class="bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl p-8 md:p-12">
+          <h3 class="font-display text-3xl font-bold text-text mb-4">
+            ¿Quieres ser el próximo en compartir tu experiencia?
+          </h3>
+          <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+            Únete a nuestra comunidad y descubre cómo nuestros productos y servicios 
+            pueden transformar tu práctica de yoga y tu bienestar general.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a 
+              href="#productos" 
+              class="inline-flex items-center bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+            >
+              Explorar Productos
+            </a>
+            <a 
+              href="#servicios" 
+              class="inline-flex items-center border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300"
+            >
+              Conocer Servicios
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
